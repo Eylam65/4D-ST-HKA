@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4D-ST-HKA &amp; 44-Reference Comparative Research Studio — Wibowo, Joddy &amp; Fitrianah (2026)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warn: #b45309;
+      --warn-light: #fef3c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.1rem;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      border-radius: 14px;
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      color: #e2e8f0;
+    }
+    .badge.green { background: #16a34a; color: white; }
+    .badge.gold { background: #d97706; color: white; }
+    header h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.35rem; color: #ffffff; }
+    header p { font-size: 0.88rem; color: #cbd5e1; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+    .tab-btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 2px 6px rgba(29,78,216,0.25); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 34% 64%; gap: 2%; align-items: start; }
+    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+    .control-group { margin-bottom: 0.9rem; }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .mono-pill {
+      font-family: "Consolas", monospace;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--primary); }
+    .preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: 0.6rem; }
+    button.preset-btn {
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.preset-btn.active, button.preset-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+    .kpi-box { border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; background: #f8fafc; }
+    .kpi-title { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; font-family: monospace; margin-top: 0.15rem; }
+    .kpi-sub { font-size: 0.71rem; font-weight: 700; margin-top: 0.15rem; }
+    canvas { width: 100%; height: 245px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.45rem 0.55rem; text-align: left; vertical-align: middle; }
+    th { background: #f1f5f9; font-weight: 800; position: sticky; top: 0; z-index: 2; }
+    tr.highlight { background: var(--success-light) !important; font-weight: 700; }
+    tr.baseline-row { background: var(--warn-light); }
+    .cap-pill {
+      display: inline-block;
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-align: center;
+      min-width: 48px;
+    }
+    .cap-2 { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .cap-1 { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .cap-0 { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; align-items: center; }
+    .filter-chip {
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .search-input {
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      min-width: 260px;
+      margin-left: auto;
+    }
+    .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fig-card img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+    .fig-caption { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-top: 0.4rem; }
+    @media (max-width: 980px) {
+      .grid-2, .grid-equal, .kpi-grid, .fig-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge green">Chest-Oriented 4D-ST-HKA Interactive Studio (v3.3)</span>
+        <span class="badge gold">All 44 Manuscript References + 10 Real Trained Models (Incl. HD-GCN [24] &amp; SKP [27])</span>
+        <span class="badge">UCF101 + Kinetics-400/700 (N = 759 QC-Verified · 5-Class Primary · 5-Fold StratifiedGroupKFold)</span>
+        <span class="badge">4D-ST-HKA: 81.03% (81.20% F1) · A4 Ablation: 80.24% (571K) · HD-GCN [24]: 78.92% · SKP [27]: 77.87% · A0 [42]: 77.47% · ST-GCN [23]: 76.28%</span>
+      </div>
+      <h1>Four-Dimensional Spatio-Temporal Hierarchical Keypoint Aggregation for Single-Person Martial Arts Action Recognition</h1>
+      <p>
+        <strong>1st Tandri Wibowo, 2nd Setiawan Joddy &amp; 3rd Devi Fitrianah</strong> (School of Computer Science &amp; BINUS Graduate Program, Binus University, Jakarta, Indonesia) —
+        Interactive 360&deg; chest-facing biomechanical simulator, 3D/4D skeleton sandbox, real dual-benchmark 5-fold CV explorer (<code>N = 759</code>), and 45-paper capability matrix.
+      </p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-sim', this)">1. Live 4D Biomechanical &amp; 3D Skeleton Simulator</button>
+      <button class="tab-btn" onclick="switchTab('tab-refs', this)">2. All 45 Papers Compared (Interactive Capability Matrix &amp; DOIs)</button>
+      <button class="tab-btn" onclick="switchTab('tab-baselines', this)">3. Head-to-Head Baseline &amp; Dual-Benchmark Comparator (5-Cls &amp; 6-Cls)</button>
+      <button class="tab-btn" onclick="switchTab('tab-gallery', this)">4. Complete Paper Figure Gallery (Figs. 4–9) &amp; Real Plots</button>
+    </div>
+
+    <!-- TAB 1: LIVE 4D SIMULATOR -->
+    <div id="tab-sim" class="tab-pane active">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <h2>Biomechanical &amp; Architectural Controls</h2>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Martial Arts Action Class (Solo Unarmed Classes)</span>
+                <span class="mono-pill" id="lbl-action">PunchingBag (Heavy Bag Strikes)</span>
+              </div>
+              <input type="range" id="sl-action" min="0" max="5" step="1" value="0" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Strike Trajectory Angle &theta; vs. Optical Axis (Z)</span>
+                <span class="mono-pill" id="lbl-theta">15°</span>
+              </div>
+              <input type="range" id="sl-theta" min="0" max="90" step="1" value="15" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Synthetic Limb Self-Occlusion Rate (p<sub>occ</sub>)</span>
+                <span class="mono-pill" id="lbl-occ">20%</span>
+              </div>
+              <input type="range" id="sl-occ" min="0" max="50" step="1" value="20" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Occluded Joint Visibility Confidence (c<sub>t,v</sub>)</span>
+                <span class="mono-pill" id="lbl-conf">0.18</span>
+              </div>
+              <input type="range" id="sl-conf" min="0.05" max="0.95" step="0.01" value="0.18" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Real 5-Class Ablation Variant (A0 &rarr; A5, N = 759)</span>
+                <span class="mono-pill" id="lbl-ablation">A5: 5-Stream 4D-ST-HKA (81.03% Best)</span>
+              </div>
+              <input type="range" id="sl-ablation" min="0" max="5" step="1" value="5" />
+            </div>
+            <div class="preset-row">
+              <button class="preset-btn" onclick="setPreset(0)">A0: 2D ST-HKA (77.47%)</button>
+              <button class="preset-btn" onclick="setPreset(3)">A3: +Cal. VG-Pool (78.39%)</button>
+              <button class="preset-btn" onclick="setPreset(4)">A4: Single Chest 4D (80.24%)</button>
+              <button class="preset-btn active" onclick="setPreset(5)">A5: 5-Stream Best (81.03%)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Live 3D Pelvis-Centered Skeleton (V=33, P=5 Chains)</h2>
+            <canvas id="cv-skeleton" width="420" height="255"></canvas>
+            <p style="font-size:0.76rem; color:var(--muted); margin-top:0.45rem;">
+              Color-coded P=5 Anatomical Kinematic Chains: <strong style="color:#1e293b;">G1 Axial Torso</strong> ·
+              <strong style="color:#2563eb;">G2 Left Arm</strong> · <strong style="color:#dc2626;">G3 Right Arm</strong> ·
+              <strong style="color:#16a34a;">G4 Left Leg</strong> · <strong style="color:#9333ea;">G5 Right Leg</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-title">2D Orthographic Depth Loss</div>
+              <div class="kpi-val" id="kpi-depth-loss" style="color:var(--danger);">93.30%</div>
+              <div class="kpi-sub">Eq. (1): cos&sup2;(&theta;) Lost in 2D ST-HKA</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-title">5-Class Pooled Acc (N = 759)</div>
+              <div class="kpi-val" id="kpi-acc" style="color:var(--success);">81.03%</div>
+              <div class="kpi-sub" id="kpi-ci">95% Wilson CI [78.08%, 83.66%]</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-title">Synth. Occlusion Pool MSE</div>
+              <div class="kpi-val" id="kpi-mse" style="color:var(--primary);">0.00117</div>
+              <div class="kpi-sub" id="kpi-mse-sub">-99.57% Synth. MSE via VG-MaxPool</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-title">Lift vs. A0_2D_flat (77.47%)</div>
+              <div class="kpi-val" id="kpi-lift" style="color:var(--success);">+3.56 pp</div>
+              <div class="kpi-sub" id="kpi-sig">McNemar p = 0.0108 · 64.56 ms GPU</div>
+            </div>
+          </div>
+
+          <div class="grid-equal">
+            <div class="card">
+              <h2>Eq. (1) 2D Depth Loss vs. Strike Angle &theta;</h2>
+              <canvas id="cv-depth" width="430" height="240"></canvas>
+            </div>
+            <div class="card">
+              <h2>Real 5-Fold CV Ablation Accuracy (A0–A5, N = 759)</h2>
+              <canvas id="cv-ablation" width="430" height="240"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Verified Primary 5-Class StratifiedGroupKFold Ablation Table (Pooled Out-of-Fold N = 759)</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Variant</th>
+                  <th>Spatial &amp; Biomechanical Features</th>
+                  <th>Hierarchy (I=1)</th>
+                  <th>VG-MaxPool</th>
+                  <th>Correct / 759</th>
+                  <th>Pooled Acc (%)</th>
+                  <th>95% Wilson CI</th>
+                  <th>Macro-F1 (%)</th>
+                  <th>GPU ms/clip</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="row-0"><td>A0_2D_flat (2D ST-HKA-style [42])</td><td>Pelvis 2D (X, Y)</td><td>Flat (60 &times; 1 = 60)</td><td>No</td><td>588 / 759</td><td>77.47%</td><td>[74.36, 80.30]</td><td>77.98%</td><td>2.72 ms</td></tr>
+                <tr id="row-1"><td>A1_3D_flat (+3D World Depth)</td><td>3D (X, Y, Z) + LayerScale</td><td>Flat (60 &times; 1 = 60)</td><td>No</td><td>578 / 759</td><td>76.15%</td><td>[72.99, 79.05]</td><td>75.67%</td><td>3.00 ms</td></tr>
+                <tr id="row-2"><td>A2_3D_P5 (+Part-Preserving P=5)</td><td>3D (X, Y, Z) + LayerScale</td><td>V=33 &rarr; P=5 + Limb IDs</td><td>No</td><td>588 / 759</td><td>77.47%</td><td>[74.36, 80.30]</td><td>77.37%</td><td>3.22 ms</td></tr>
+                <tr id="row-3"><td>A3_3D_P5_VG (+Calibrated VG)</td><td>3D (X, Y, Z) + LayerScale</td><td>V=33 &rarr; P=5 + Limb IDs</td><td>Yes (Cal.)</td><td>595 / 759</td><td>78.39%</td><td>[75.33, 81.17]</td><td>77.94%</td><td>5.29 ms</td></tr>
+                <tr id="row-4"><td><strong>A4_4D_STHKA_full (Single 571K)</strong></td><td><strong>+360&deg; Chest Deg., Angles &amp; Rectify</strong></td><td><strong>V=33 &rarr; P=5 + Limb IDs</strong></td><td><strong>Yes (Cal.)</strong></td><td><strong>609 / 759</strong></td><td><strong>80.24%</strong></td><td><strong>[77.25, 82.91]</strong></td><td><strong>79.79%</strong></td><td><strong>15.22 ms</strong></td></tr>
+                <tr id="row-5" class="highlight"><td><strong>A5_4D_STHKA_MS (5-Stream Best)</strong></td><td><strong>5-Stream Chest/Bone/Motion Fusion</strong></td><td><strong>V=33 &rarr; P=5 + Hybrid MSA</strong></td><td><strong>Yes (Cal.)</strong></td><td><strong>615 / 759</strong></td><td><strong>81.03%</strong></td><td><strong>[78.08, 83.66]</strong></td><td><strong>81.20%</strong></td><td><strong>64.56 ms</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ALL 45 PAPERS COMPARED -->
+    <div id="tab-refs" class="tab-pane">
+      <div class="card">
+        <h2>Interactive 45-Paper Synthesis &amp; Capability Matrix (All 41 Manuscript References + 3 Baselines + 4D-ST-HKA)</h2>
+        <div class="filter-bar">
+          <button class="filter-chip active" onclick="filterPapers('ALL', this)">All Papers (45)</button>
+          <button class="filter-chip" onclick="filterPapers('CORE', this)">Ours + 3 Primary Baselines (4)</button>
+          <button class="filter-chip" onclick="filterPapers('C1', this)">C1: Wearable Sensors (9)</button>
+          <button class="filter-chip" onclick="filterPapers('C2', this)">C2: Classical Vision (2)</button>
+          <button class="filter-chip" onclick="filterPapers('C3', this)">C3: Martial Arts Pose ML (4)</button>
+          <button class="filter-chip" onclick="filterPapers('C4', this)">C4: Skeleton GCNs &amp; Volumes (7)</button>
+          <button class="filter-chip" onclick="filterPapers('C5', this)">C5/B1: Point-Cloud Pooling (4)</button>
+          <button class="filter-chip" onclick="filterPapers('C6', this)">C6: Video Transformers &amp; TAL (16)</button>
+          <input type="text" id="ref-search" class="search-input" placeholder="Search author, title, venue, or DOI..." oninput="renderPaperTable()" />
+        </div>
+        <div style="max-height: 620px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Authors (Year) &amp; Venue</th>
+                <th>Title &amp; Verified Crossref DOI</th>
+                <th>Thematic Cluster</th>
+                <th>RGB Video</th>
+                <th>3D/Chest</th>
+                <th>Point Cloud</th>
+                <th>I=1 Hierarchy</th>
+                <th>Occ. Gating</th>
+                <th>Hybrid Temp</th>
+                <th>Martial Arts</th>
+                <th>How Chest-Oriented 4D-ST-HKA Compares / Advances</th>
+              </tr>
+            </thead>
+            <tbody id="papers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: HEAD-TO-HEAD BASELINE COMPARATOR -->
+    <div id="tab-baselines" class="tab-pane">
+      <div class="grid-equal">
+        <div class="card">
+          <h2>Head-to-Head Comparison: Five Controlled Baselines vs. Proposed 4D-ST-HKA (N = 759)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>A0_2D_flat [42] (2D ST-HKA)</th>
+                <th>B_STGCN_3D [23] (3D GCN)</th>
+                <th>B_SKP_3D [27] (CVPR '23)</th>
+                <th>B_HDGCN_3D [24] (ICCV '23)</th>
+                <th>Proposed: 4D-ST-HKA (A4 Single / 5-Stream)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Input Representation</strong></td><td>Pelvis 2D (X, Y)</td><td>3D Skeleton Graph (V=33)</td><td>3D Point-Cloud Set (V=33)</td><td>3-Subset Hierarchical 3D Graph</td><td class="highlight">27-Ch 4D (X,Y,Z, 360&deg; &psi;<sub>chest</sub>, 12 Angles, Rectify)</td></tr>
+              <tr><td><strong>Hierarchical Grouping</strong></td><td>Flat Pool (I=1 collapse)</td><td>Fixed Anatomical Adjacency</td><td>Flat Set Max/Avg Pool</td><td>Pelvis-Rooted CoM Hierarchy</td><td class="highlight">Part-Preserving P=5 Chains + Calibrated VG-MaxPool</td></tr>
+              <tr><td><strong>Parameters / GPU Pass</strong></td><td>471.7K / 2.72 ms</td><td>1,300.0K / 3.30 ms</td><td>379.2K / 1.91 ms</td><td>1,268.3K / 13.14 ms</td><td class="highlight">571.3K / 15.22 ms (A4) · 2.83M / 64.56 ms (4D-ST-HKA)</td></tr>
+              <tr><td><strong>Primary 5-Class Acc</strong></td><td>77.47% ([74.36, 80.30])</td><td>76.28% ([73.13, 79.17])</td><td>77.87% ([74.78, 80.67])</td><td>78.92% ([75.88, 81.67])</td><td class="highlight"><strong>81.03%</strong> ([78.08, 83.66]) · <strong>A4: 80.24%</strong> (2.22&times; smaller than HD-GCN)</td></tr>
+              <tr><td><strong>Macro-F1 / McNemar vs. Ours</strong></td><td>77.98% / <strong>p = 0.0108</strong></td><td>77.16% / <strong>p = 0.00362</strong></td><td>77.90% / p = 0.0549</td><td>79.42% / p = 0.178</td><td class="highlight"><strong>81.20% F1</strong> (A4: 79.79% F1, p = 0.556 vs. 4D-ST-HKA)</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.75rem; color:var(--muted); margin-top:0.5rem;">
+            <em>Note:</em> Sanity image-2D baseline <code>B_img2D_flat</code> scores 73.91% (73.64% F1, 2.63 ms, p = 2.43&times;10<sup>&minus;6</sup>). Wearable IMU baseline B2 (Li &amp; Liu 2025 [43], 95.50% on a private sensor lab dataset) and classical silhouette baseline B3 (Tang 2022 [44]) are discussed qualitatively. GPU forward latencies exclude offline MediaPipe PoseLandmarker CPU extraction (median 5.76 s/clip).
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Primary 5-Class Per-Class F1 Breakdown Across Controlled Baselines &amp; Proposed 4D-ST-HKA (N = 759)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Class (N)</th>
+                <th>A0_2D [42]</th>
+                <th>ST-GCN [23]</th>
+                <th>SKP [27]</th>
+                <th>HD-GCN [24]</th>
+                <th>A4 (1-Str)</th>
+                <th>4D-ST-HKA (Ours)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>PunchingBag (195)</strong></td><td>75.25%</td><td>77.60%</td><td>76.72%</td><td>79.79%</td><td>81.89%</td><td style="color:var(--success);font-weight:800;">83.21%</td></tr>
+              <tr><td><strong>SpeedBag (98)</strong></td><td>91.71%</td><td><strong>94.42%</strong></td><td>92.23%</td><td>93.00%</td><td>91.09%</td><td>92.46%</td></tr>
+              <tr><td><strong>TaiChi (140)</strong></td><td><strong>89.45%</strong></td><td>83.85%</td><td>86.11%</td><td>87.76%</td><td>87.89%</td><td>87.05%</td></tr>
+              <tr><td><strong>Kicking (230)</strong></td><td>72.28%</td><td>70.02%</td><td>75.48%</td><td>73.14%</td><td>76.00%</td><td style="color:var(--success);font-weight:800;">76.27%</td></tr>
+              <tr><td><strong>Capoeira (96)</strong></td><td>61.20%</td><td>59.90%</td><td>58.95%</td><td>63.41%</td><td>62.07%</td><td style="color:var(--success);font-weight:800;">67.02%</td></tr>
+              <tr class="highlight"><td><strong>Macro-F1 / Pooled Acc</strong></td><td>77.98% / 77.47%</td><td>77.16% / 76.28%</td><td>77.90% / 77.87%</td><td>79.42% / 78.92%</td><td>79.79% / 80.24%</td><td><strong>81.20% / 81.03%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: COMPLETE FIGURE GALLERY -->
+    <div id="tab-gallery" class="tab-pane">
+      <div class="card">
+        <h2>Complete 300-DPI Paper &amp; Literature Synthesis Figure Gallery (Figs. 4–9, v3.2 Dual-Benchmark N = 759)</h2>
+        <div class="fig-grid">
+          <div class="fig-card">
+            <img src="figures/fig4_updated_4d_st_hka_architecture.png" alt="Fig 4 Architecture" />
+            <div class="fig-caption">Fig. 4. Proposed Chest-Oriented 4D-ST-HKA Architecture: 27-Ch Engine, LayerScale, Calibrated VG-MaxPool, Part-Preserving P=5, Hybrid TCN+MSA &amp; 5-Stream A5.</div>
+          </div>
+          <div class="fig-card">
+            <img src="figures/fig9_45_papers_synthesis_radar.png" alt="Fig 9 Literature Synthesis" />
+            <div class="fig-caption">Fig. 9. 45-Paper Capability Coverage Matrix &amp; Real Measured GPU Latency vs. 5-Class Accuracy Frontier (N = 759, A4 &amp; A5 above 80%).</div>
+          </div>
+          <div class="fig-card">
+            <img src="figures/fig5_training_curves.png" alt="Fig 5 Training Convergence" />
+            <div class="fig-caption">Fig. 5. Real 5-Class Fold-0 Training &amp; Validation Loss and Accuracy Convergence (A0_2D_flat vs. A4_4D_STHKA_full, early stopping on val split).</div>
+          </div>
+          <div class="fig-card">
+            <img src="figures/fig6_confusion_matrix.png" alt="Fig 6 Confusion Matrices" />
+            <div class="fig-caption">Fig. 6. Real Out-of-Fold Confusion Matrices on N = 759: 5-Class A0 (77.47%), 5-Class A5 Best (81.03%), and 6-Class Fine-Grained A5 (74.84%).</div>
+          </div>
+          <div class="fig-card">
+            <img src="figures/fig7_classwise_and_sota.png" alt="Fig 7 Classwise & 8-Model Benchmark" />
+            <div class="fig-caption">Fig. 7. Real 5-Class Per-Class F1 Breakdown &amp; Dual-Benchmark Pooled Accuracy Across All 8 Models with 95% Wilson CIs (N = 759).</div>
+          </div>
+          <div class="fig-card">
+            <img src="figures/fig8_ablation_and_depth_loss.png" alt="Fig 8 Depth Loss & Ablation" />
+            <div class="fig-caption">Fig. 8. Theoretical 2D Orthographic Depth Loss Curve (cos&sup2;&theta;) and Real 5-Fold CV Component Ablation (A0&rarr;A5 crossing 80% at A4 &amp; A5).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAPERS = [{"id": "[1]", "num": 1, "authors": "J. Echeverria and O. C. Santos", "year": "2021", "title": "Toward modeling psychomotor performance in karate combats using computer vision pose estimation", "venue": "Sensors", "doi": "10.3390/s21248378", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C3: Martial Arts Pose & GCN ML", "caps": [2, 1, 0, 1, 0, 0, 2], "note": "Captures martial arts pose but lacks point-cloud permutation invariance and P=5 anatomical 3D depth pooling."}, {"id": "[2]", "num": 2, "authors": "S. Yan, J. Chen, and H. Huang", "year": "2022", "title": "Biomechanical analysis of martial arts movements based on improved PSO optimized neural network", "venue": "Mobile Information Systems", "doi": "10.1155/2022/8189426", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Requires physical IMU/wearable sensors or lab testing; cannot process uninstrumented RGB martial arts video."}, {"id": "[3]", "num": 3, "authors": "K. Ishac and D. Eager", "year": "2021", "title": "Evaluating martial arts punching kinematics using a vision and inertial sensing system", "venue": "Sensors", "doi": "10.3390/s21061948", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Requires physical IMU/wearable sensors or lab testing; cannot process uninstrumented RGB martial arts video."}, {"id": "[4]", "num": 4, "authors": "Y. Yi and T. Yu", "year": "2022", "title": "Intelligent detection and analysis of wearable devices in Wushu training", "venue": "Security and Communication Networks", "doi": "10.1155/2022/1413905", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Requires physical IMU/wearable sensors or lab testing; cannot process uninstrumented RGB martial arts video."}, {"id": "[5]", "num": 5, "authors": "S. Li, C. Liu, and G. Yuan", "year": "2021", "title": "Martial arts training prediction model based on big data and mems sensors", "venue": "Scientific Programming", "doi": "10.1155/2021/9993916", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Requires physical IMU/wearable sensors or lab testing; cannot process uninstrumented RGB martial arts video."}, {"id": "[6]", "num": 6, "authors": "G. Moon et al.", "year": "2021", "title": "IntegralAction: Pose-driven feature integration for robust human action recognition in videos", "venue": "2021 IEEE/CVF CVPRW", "doi": "10.1109/cvprw53098.2021.00372", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C4: 2D/3D Skeleton GCNs & Volumes", "caps": [2, 1, 0, 2, 0, 1, 1], "note": "Pose-driven RGB/graph streams; controlled 3D ST-GCN needs 2.28x more params than A4 (1.30M vs. 571K) and trails A5 by 4.75 pp (p=0.00362)."}, {"id": "[7]", "num": 7, "authors": "Z. Islam et al.", "year": "2021", "title": "Efficient two-stream network for violence detection using separable convolutional LSTM", "venue": "IJCNN 2021", "doi": "10.1109/ijcnn52387.2021.9534280", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Operates on raw RGB appearance/motion streams without explicit 3D pelvis-centered anatomical pooling."}, {"id": "[8]", "num": 8, "authors": "H. Duan et al.", "year": "2022", "title": "Revisiting skeleton-based action recognition", "venue": "CVPR 2022", "doi": "10.1109/cvpr52688.2022.00298", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C4: 2D/3D Skeleton GCNs & Volumes", "caps": [2, 1, 0, 2, 0, 1, 1], "note": "Heavy 3D heatmap CNN volumes (PoseConv3D); our compact single-model A4 uses 571K params and reaches 80.24% (15.22 ms GPU)."}, {"id": "[9]", "num": 9, "authors": "J. Li, S. Mo, and Y. Shen", "year": "2023", "title": "TaiChi action capture and performance analysis with multi-view RGB cameras", "venue": "arXiv", "doi": "10.48550/arXiv.2306.14490", "status": "PREPRINT (arXiv:2306.14490)", "cluster": "C3: Martial Arts Pose & GCN ML", "caps": [2, 1, 0, 1, 0, 0, 2], "note": "Requires multi-view camera setups; our pipeline runs from a single uncalibrated monocular RGB camera."}, {"id": "[10]", "num": 10, "authors": "T. Ueda et al.", "year": "2024", "title": "Martial arts demonstration evaluation system using machine learning to reflect the actual evaluation methods of instructors", "venue": "Procedia Computer Science", "doi": "10.1016/j.procs.2024.09.410", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C3: Martial Arts Pose & GCN ML", "caps": [2, 1, 0, 1, 0, 0, 2], "note": "Captures martial arts pose but lacks point-cloud permutation invariance and P=5 anatomical 3D depth pooling."}, {"id": "[11]", "num": 11, "authors": "A. Shah et al.", "year": "2022", "title": "Pose and joint-aware action recognition", "venue": "WACV 2022", "doi": "10.1109/wacv51458.2022.00022", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C4: 2D/3D Skeleton GCNs & Volumes", "caps": [2, 1, 0, 2, 0, 1, 1], "note": "Constrained by fixed graph topologies; A4 (80.24%) & A5 (81.03%) beat 3D ST-GCN (76.28%, p=0.00362)."}, {"id": "[12]", "num": 12, "authors": "Y. Su, G. Lin, J. Zhu, and Q. Wu", "year": "2020", "title": "Human interaction learning on 3D skeleton point clouds for video violence recognition", "venue": "ECCV 2020", "doi": "10.1007/978-3-030-58548-8_5", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C5: Point-Cloud Keypoint Pooling", "caps": [2, 1, 2, 0, 0, 1, 0], "note": "Early 3D skeleton point-cloud violence recognition; lacks single-person P=5 limb sub-trees and chest-degree joint mechanics."}, {"id": "[13]", "num": 13, "authors": "M. Gao et al.", "year": "2021", "title": "WOAD: Weakly supervised online action detection in untrimmed videos", "venue": "CVPR 2021", "doi": "10.1109/cvpr46437.2021.00195", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Strong temporal localization on RGB features, without 3D pelvis-centered anatomical pooling."}, {"id": "[14]", "num": 14, "authors": "K. Ishac, K. Bourahmoune, and M. Carmichael", "year": "2023", "title": "An IoT sensing platform and serious game for remote martial arts training", "venue": "Sensors", "doi": "10.3390/s23177565", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Requires physical IoT/IMU sensors; cannot process uninstrumented RGB martial arts video."}, {"id": "[15]", "num": 15, "authors": "A. Chernozub et al.", "year": "2022", "title": "Criteria for assessing the adaptive changes in mixed martial arts (MMA) athletes of strike fighting style in different training load regimes", "venue": "PeerJ", "doi": "10.7717/peerj.13827", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Physiological lab testing of MMA strike loads; does not perform vision-based skeletal action recognition."}, {"id": "[16]", "num": 16, "authors": "Y. Zheng, X. Ren, and L. Li", "year": "2024", "title": "Application of conjugated polymer nanocomposite materials as biosensors in rehabilitation of ankle joint injuries in martial arts sports", "venue": "SLAS Technology", "doi": "10.1016/j.slast.2024.100213", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Requires wearable nanocomposite biosensors; cannot process uninstrumented RGB martial arts video."}, {"id": "[17]", "num": 17, "authors": "J. Polechonski and A. Langer", "year": "2022", "title": "Assessment of the relevance and reliability of reaction time tests performed in immersive virtual reality by mixed Martial arts fighters", "venue": "Sensors", "doi": "10.3390/s22134762", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Requires VR headset/controllers; cannot process standard monocular RGB training video."}, {"id": "[18]", "num": 18, "authors": "V. L. D. Andrade et al.", "year": "2022", "title": "Validity and reliability of a specific anaerobic test for mixed martial arts", "venue": "Science & Sports", "doi": "10.1016/j.scispo.2021.10.006", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C1: Wearable Sensors & Physiology", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "Physical anaerobic lab test; does not perform camera-based 3D kinematic classification."}, {"id": "[19]", "num": 19, "authors": "J. Liang and G. Zuo", "year": "2022", "title": "Taekwondo action recognition method based on partial perception structure graph convolution framework", "venue": "Scientific Programming", "doi": "10.1155/2022/1838468", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C3: Martial Arts Pose & GCN ML", "caps": [2, 1, 0, 1, 0, 0, 2], "note": "Captures Taekwondo skeleton graph but lacks point-cloud permutation invariance and visibility-gated P=5 sub-tree pooling."}, {"id": "[20]", "num": 20, "authors": "L. Deng and Y. Pu", "year": "2021", "title": "Analysis of college martial arts teaching posture based on 3D image reconstruction and wavelet transform", "venue": "Displays", "doi": "10.1016/j.displa.2021.102044", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C2: Classical Martial Arts Vision", "caps": [2, 0, 0, 0, 0, 0, 2], "note": "Relies on 2D background subtraction / wavelet silhouettes without 33-joint 3D skeletal articulation."}, {"id": "[21]", "num": 21, "authors": "J. Pan et al.", "year": "2021", "title": "Actor-context-actor relation network for spatio-temporal action localization", "venue": "CVPR 2021", "doi": "10.1109/cvpr46437.2021.00053", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Operates on raw RGB appearance tokens without 3D anatomical keypoint pooling."}, {"id": "[22]", "num": 22, "authors": "J. Xu et al.", "year": "2021", "title": "A fast human action recognition network based on spatio-temporal features", "venue": "Neurocomputing", "doi": "10.1016/j.neucom.2020.04.150", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Fast RGB spatio-temporal CNN without 3D pelvis-centered anatomical pooling."}, {"id": "[23]", "num": 23, "authors": "R. Hang and M. Li", "year": "2023", "title": "Spatial-temporal adaptive graph convolutional network for skeleton-based action recognition", "venue": "Applied Intelligence", "doi": "10.1007/s10489-022-04442-y", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C4: 2D/3D Skeleton GCNs & Volumes", "caps": [2, 1, 0, 2, 0, 1, 1], "note": "Adaptive skeleton GCN family; on N=759, A4 (80.24%, 571K) & A5 (81.03%) beat 3D ST-GCN (76.28%, 1.30M; p=0.00362)."}, {"id": "[24]", "num": 24, "authors": "J. Lee et al.", "year": "2023", "title": "Hierarchically decomposed graph convolutional networks for skeleton-based action recognition", "venue": "ICCV 2023", "doi": "10.1109/iccv51070.2023.00958", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C4: 2D/3D Skeleton GCNs & Volumes", "caps": [2, 1, 0, 2, 0, 1, 1], "note": "Controlled reimpl. B_HDGCN_3D on N=759 reaches 78.92% Acc / 79.42% F1 (1.27M params, 13.14 ms); trails A4 (80.24%, 571K) and 4D-ST-HKA (81.03%, p=0.178)."}, {"id": "[25]", "num": 25, "authors": "H.-G. Chi et al.", "year": "2022", "title": "InfoGCN: Representation learning for human skeleton-based action recognition", "venue": "CVPR 2022", "doi": "10.1109/cvpr52688.2022.01952", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C4: 2D/3D Skeleton GCNs & Volumes", "caps": [2, 1, 0, 2, 0, 1, 1], "note": "Information-bottleneck skeleton GCN; our point-cloud anatomical pooling avoids rigid graph design while surpassing 80% accuracy."}, {"id": "[26]", "num": 26, "authors": "A. Thatipelli et al.", "year": "2022", "title": "Spatio-temporal relation modeling for few-shot action recognition", "venue": "CVPR 2022", "doi": "10.1109/cvpr52688.2022.01930", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C4: 2D/3D Skeleton GCNs & Volumes", "caps": [2, 1, 0, 2, 0, 1, 1], "note": "Few-shot spatio-temporal relation network; operates without 33-joint 3D pelvis-centered anatomical sub-tree pooling."}, {"id": "[27]", "num": 27, "authors": "R. Hachiuma, F. Sato, and T. Sekii", "year": "2023", "title": "Unified keypoint-based action recognition framework via structured keypoint pooling", "venue": "CVPR 2023", "doi": "10.1109/cvpr52729.2023.02199", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C5: Point-Cloud Keypoint Pooling", "caps": [2, 1, 2, 0, 0, 1, 0], "note": "Controlled reimpl. B_SKP_3D on N=759 reaches 77.87% Acc / 77.90% F1 (379K params, 1.91 ms); trails 4D-ST-HKA by 3.16 pp (p=0.0549)."}, {"id": "[28]", "num": 28, "authors": "Z. Zhu et al.", "year": "2021", "title": "Enriching local and global contexts for temporal action localization", "venue": "ICCV 2021", "doi": "10.1109/iccv48922.2021.01326", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Strong temporal localization on RGB tokens, without 3D/4D anatomical pooling."}, {"id": "[29]", "num": 29, "authors": "A. Abdelbaky and S. Aly", "year": "2020", "title": "Two-stream spatiotemporal feature fusion for human action recognition", "venue": "The Visual Computer", "doi": "10.1007/s00371-020-01940-3", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Two-stream RGB/flow fusion without 3D pelvis-centered anatomical pooling."}, {"id": "[30]", "num": 30, "authors": "H. Xu et al.", "year": "2022", "title": "Exploiting attention-consistency loss for spatial-temporal stream action recognition", "venue": "ACM TOMM", "doi": "10.1145/3538749", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Attention-consistent RGB streams without 3D kinematic-chain decomposition."}, {"id": "[31]", "num": 31, "authors": "L. Yang et al.", "year": "2024", "title": "Structured attention composition for temporal action localization", "venue": "IEEE TIP", "doi": "10.1109/tip.2022.3180925", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Structured RGB temporal attention without 3D anatomical keypoint pooling."}, {"id": "[32]", "num": 32, "authors": "B. He et al.", "year": "2022", "title": "ASM-Loc: Action-aware segment modeling for weakly-supervised temporal action localization", "venue": "CVPR 2022", "doi": "10.1109/cvpr52688.2022.01353", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Weakly supervised RGB action localization without 3D anatomical keypoint pooling."}, {"id": "[33]", "num": 33, "authors": "F. Cheng and G. Bertasius", "year": "2022", "title": "TallFormer: Temporal action localization with a long-memory transformer", "venue": "ECCV 2022", "doi": "10.1007/978-3-031-19830-4_29", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Long-memory RGB transformer without compact 3D anatomical keypoint pooling."}, {"id": "[34]", "num": 34, "authors": "Z. Liu et al.", "year": "2022", "title": "Video Swin transformer", "venue": "CVPR 2022", "doi": "10.1109/cvpr52688.2022.00320", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Dense RGB video transformer; heavy compute vs. our compact 571K-param single-model A4 (80.24% on N=759)."}, {"id": "[35]", "num": 35, "authors": "A. Arnab et al.", "year": "2021", "title": "ViViT: A video vision transformer", "venue": "ICCV 2021", "doi": "10.1109/iccv48922.2021.00676", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Factorized RGB video transformer without 3D pelvis-centered skeletal representations."}, {"id": "[36]", "num": 36, "authors": "T.-D. Truong et al.", "year": "2022", "title": "DirecFormer: A directed attention in transformer approach to robust action recognition", "venue": "CVPR 2022", "doi": "10.1109/cvpr52688.2022.01940", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Directed-attention RGB video transformer without explicit 3D anatomical pooling."}, {"id": "[37]", "num": 37, "authors": "F. Zeng et al.", "year": "2022", "title": "MOTR: End-to-end multiple-object tracking with transformer", "venue": "ECCV 2022", "doi": "10.1007/978-3-031-19812-0_38", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Multi-object tracking transformer without 3D skeletal action pooling."}, {"id": "[38]", "num": 38, "authors": "C.-Y. Zhang et al.", "year": "2022", "title": "3-D deconvolutional networks for the unsupervised representation learning of human motions", "venue": "IEEE Trans. Cybernetics", "doi": "10.1109/tcyb.2020.2973300", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Unsupervised 3D motion features without explicit P=5 anatomical pooling."}, {"id": "[39]", "num": 39, "authors": "X. Yang et al.", "year": "2021", "title": "Beyond short clips: End-to-end video-level learning with collaborative memories", "venue": "CVPR 2021", "doi": "10.1109/cvpr46437.2021.00748", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Long-range RGB video memory network without 3D skeletal articulation."}, {"id": "[40]", "num": 40, "authors": "S. Zhou et al.", "year": "2023", "title": "A multidimensional feature fusion network based on MGSE and TAAC for video-based human action recognition", "venue": "Neural Networks", "doi": "10.1016/j.neunet.2023.09.031", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Multidimensional RGB fusion network without explicit 3D anatomical keypoint pooling."}, {"id": "[41]", "num": 41, "authors": "H. Mukhtar and U. R. Mukhtar", "year": "2024", "title": "Progressive learning in cross-modal cross-scale fusion transformer for visible-infrared video-based person reidentification", "venue": "Knowledge-Based Systems", "doi": "10.1016/j.knosys.2024.112540", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C6: Video Transformers, TAL & 3D Fusion", "caps": [2, 1, 0, 1, 0, 2, 0], "note": "Cross-modal person re-ID transformer; does not perform 3D martial arts action classification."}, {"id": "[42]", "num": 42, "authors": "B. Wu and J. Zhou", "year": "2024", "title": "Video-Based Martial Arts Combat Action Recognition and Position Detection Using Deep Learning", "venue": "IEEE Access", "doi": "10.1109/access.2024.3487289", "status": "VERIFIED (Peer-Reviewed)", "cluster": "B1: Primary Baseline (2D ST-HKA)", "caps": [2, 0, 2, 0, 0, 2, 2], "note": "PRIMARY BASELINE (Wu & Zhou 2024): Drops Z-depth and collapses at I=1. Controlled A0_2D_flat scores 77.47% (5-cls) / 70.49% (6-cls) vs. A5 81.03% (p=0.0108) / 74.84% (p=0.00061)."}, {"id": "[43]", "num": 43, "authors": "G. Li and N. Liu", "year": "2025", "title": "Research on the Application of Intelligent Sensor Data Analysis in Optimizing Martial Arts Training Movement Techniques", "venue": "IJHSES", "doi": "10.1142/s0129156425408435", "status": "VERIFIED (Peer-Reviewed)", "cluster": "B2: Secondary Baseline (IHBO-DDT)", "caps": [0, 2, 0, 1, 1, 0, 2], "note": "SENSOR BASELINE (Li & Liu 2025): Reports 95.5% Acc / 92.4% F1 on a private body-worn IMU dataset (different modality & benchmark; motivates our non-intrusive RGB vision approach)."}, {"id": "[44]", "num": 44, "authors": "Z. Tang", "year": "2022", "title": "Intelligent Target Detection and Tracking Algorithm for Martial Arts Applications", "venue": "Wireless Communications and Mobile Computing", "doi": "10.1155/2022/7008467", "status": "VERIFIED (Peer-Reviewed)", "cluster": "C2: Classical Martial Arts Vision", "caps": [2, 0, 0, 0, 0, 0, 2], "note": "Classical ViBe + Haar + Particle Filter silhouette tracking; lacks 33-joint 3D skeletal articulation."}, {"id": "[Ours]", "num": 45, "authors": "T. Wibowo, S. Joddy, and D. Fitrianah", "year": "2026", "title": "Four-Dimensional Spatio-Temporal Hierarchical Keypoint Aggregation for Single-Person Martial Arts Action Recognition (4D-ST-HKA)", "venue": "IEEE Pre-Thesis (Binus University)", "doi": "", "status": "PROPOSED METHOD", "cluster": "PROPOSED: 4D-ST-HKA (Ours)", "caps": [2, 2, 2, 2, 2, 2, 2], "note": "5-Class Primary: A5 reaches 81.03% (F1 81.20%, p=0.0108 vs A0, p=0.00362 vs ST-GCN) & single A4 reaches 80.24% (571K). 6-Class: A5 reaches 74.84% (SideKick 60.17% F1)."}];
+
+    const ACTIONS = [
+      "PunchingBag (Heavy Bag Strikes)",
+      "SpeedBag (Rapid Overhead Rhythm)",
+      "TaiChi (Slow 3D Continuous Flow)",
+      "HighKick (Vertical Leg Extension)",
+      "SideKick (Lateral Chamber & Thrust)",
+      "Capoeira (Inverted Ginga & Sweeps)"
+    ];
+    const ABLATIONS = [
+      { name: "A0_2D_flat (2D ST-HKA-style [42])", acc: 77.47, ci: "[74.36%, 80.30%]", f1: 77.98, mse: 0.27319, sig: "Baseline · 2.72 ms GPU" },
+      { name: "A1_3D_flat (+3D World Depth)", acc: 76.15, ci: "[72.99%, 79.05%]", f1: 75.67, mse: 0.18450, sig: "-1.32 pp (flat Z-noise) · 3.00 ms" },
+      { name: "A2_3D_P5 (+Part-Preserving P=5)", acc: 77.47, ci: "[74.36%, 80.30%]", f1: 77.37, mse: 0.04120, sig: "+1.32 pp vs A1 · 3.22 ms GPU" },
+      { name: "A3_3D_P5_VG (+Calibrated VG)", acc: 78.39, ci: "[75.33%, 81.17%]", f1: 77.94, mse: 0.00117, sig: "Synth. -99.57% MSE · 5.29 ms GPU" },
+      { name: "A4_4D_STHKA_full (Single 571K)", acc: 80.24, ci: "[77.25%, 82.91%]", f1: 79.79, mse: 0.00117, sig: ">80% Single · Fisher p=0.004 vs Img2D" },
+      { name: "A5_4D_STHKA_MS (5-Stream Best)", acc: 81.03, ci: "[78.08%, 83.66%]", f1: 81.20, mse: 0.00117, sig: "McNemar p=0.0108 vs A0 · p=0.0036 vs ST-GCN" }
+    ];
+    let currentCluster = "ALL";
+    let animTick = 0;
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function setPreset(idx) {
+      document.getElementById("sl-ablation").value = idx;
+      document.querySelectorAll(".preset-btn").forEach((b, i) => {
+        const mapIdx = [0, 3, 4, 5][i];
+        b.classList.toggle("active", mapIdx === idx);
+      });
+      updateStudio();
+    }
+
+    function updateStudio() {
+      const actIdx = parseInt(document.getElementById("sl-action").value, 10);
+      const theta = parseFloat(document.getElementById("sl-theta").value);
+      const occ = parseFloat(document.getElementById("sl-occ").value);
+      const conf = parseFloat(document.getElementById("sl-conf").value);
+      const abIdx = parseInt(document.getElementById("sl-ablation").value, 10);
+
+      document.getElementById("lbl-action").textContent = ACTIONS[actIdx];
+      document.getElementById("lbl-theta").textContent = theta + "°";
+      document.getElementById("lbl-occ").textContent = occ + "%";
+      document.getElementById("lbl-conf").textContent = conf.toFixed(2);
+      document.getElementById("lbl-ablation").textContent = ABLATIONS[abIdx].name;
+
+      const rad = (theta * Math.PI) / 180.0;
+      const depthLossPct = Math.pow(Math.cos(rad), 2) * 100.0;
+      const ab = ABLATIONS[abIdx];
+      const occScale = (occ / 20.0);
+      const gatedScale = abIdx >= 3 ? Math.pow(conf / 0.18, 1.5) : 1.0;
+      const liveMse = ab.mse * occScale * gatedScale;
+      const lift = ab.acc - 77.47;
+
+      document.getElementById("kpi-depth-loss").textContent = depthLossPct.toFixed(2) + "%";
+      document.getElementById("kpi-acc").textContent = ab.acc.toFixed(2) + "%";
+      document.getElementById("kpi-ci").textContent = "95% Wilson CI " + ab.ci;
+      document.getElementById("kpi-mse").textContent = liveMse.toFixed(5);
+      document.getElementById("kpi-mse-sub").textContent = abIdx >= 3 ? "-99.57% Synth. MSE via VG-MaxPool" : "2,000-Trial Eq. (5) Stress Test";
+      document.getElementById("kpi-lift").textContent = (lift >= 0 ? "+" : "") + lift.toFixed(2) + " pp";
+      document.getElementById("kpi-sig").textContent = ab.sig;
+
+      for (let i = 0; i < 6; i++) {
+        const r = document.getElementById("row-" + i);
+        if (r) r.classList.toggle("highlight", i === abIdx);
+      }
+
+      drawDepthCanvas(theta, depthLossPct);
+      drawAblationCanvas(abIdx);
+    }
+
+    function drawDepthCanvas(thetaDeg, lossPct) {
+      const cv = document.getElementById("cv-depth");
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const padL = 42, padR = 18, padT = 22, padB = 34;
+      const pw = W - padL - padR, ph = H - padT - padB;
+
+      ctx.fillStyle = "rgba(254, 226, 226, 0.55)";
+      ctx.fillRect(padL, padT, pw * (35 / 90), ph);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.strokeRect(padL, padT, pw, ph);
+
+      ctx.beginPath();
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 2.5;
+      for (let a = 0; a <= 90; a++) {
+        const x = padL + (a / 90) * pw;
+        const loss = Math.pow(Math.cos((a * Math.PI) / 180), 2);
+        const y = padT + (1 - loss) * ph;
+        if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.strokeStyle = "#2563eb";
+      ctx.setLineDash([5, 4]);
+      for (let a = 0; a <= 90; a++) {
+        const x = padL + (a / 90) * pw;
+        const ret = Math.pow(Math.sin((a * Math.PI) / 180), 2);
+        const y = padT + (1 - ret) * ph;
+        if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const cx = padL + (thetaDeg / 90) * pw;
+      const cy = padT + (1 - lossPct / 100) * ph;
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText("θ = " + thetaDeg + "° (2D Loss: " + lossPct.toFixed(1) + "%)", Math.min(cx + 8, W - 165), Math.max(cy - 6, 34));
+      ctx.fillText("0° (Frontal)", padL, H - 10);
+      ctx.fillText("45°", padL + pw * 0.5 - 10, H - 10);
+      ctx.fillText("90° (Lateral)", W - 82, H - 10);
+    }
+
+    function drawAblationCanvas(activeIdx) {
+      const cv = document.getElementById("cv-ablation");
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const padL = 44, padR = 16, padT = 24, padB = 34;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const bw = pw / 9.2;
+      const yMin = 72, yMax = 83;
+
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "10px sans-serif";
+      [74, 76, 78, 80, 82].forEach(tick => {
+        const ty = padT + ph - ((tick - yMin) / (yMax - yMin)) * ph;
+        ctx.beginPath(); ctx.moveTo(padL, ty); ctx.lineTo(W - padR, ty); ctx.stroke();
+        ctx.fillText(tick + "%", 6, ty + 3);
+      });
+
+      const y80 = padT + ph - ((80 - yMin) / (yMax - yMin)) * ph;
+      ctx.strokeStyle = "#dc2626";
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(padL, y80); ctx.lineTo(W - padR, y80); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ABLATIONS.forEach((ab, i) => {
+        const x = padL + (i + 0.5) * (pw / 6) - bw / 2;
+        const normH = ((ab.acc - yMin) / (yMax - yMin)) * ph;
+        const y = padT + ph - normH;
+        ctx.fillStyle = i === activeIdx ? "#15803d" : (i >= 4 ? "#16a34a" : "#93c5fd");
+        ctx.fillRect(x, y, bw, normH);
+        ctx.strokeStyle = "#1e293b";
+        ctx.strokeRect(x, y, bw, normH);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 9.5px sans-serif";
+        ctx.fillText(ab.acc.toFixed(1) + "%", x - 3, y - 5);
+        ctx.fillText("A" + i + (i >= 4 ? "*" : ""), x + bw / 2 - 9, H - 12);
+      });
+    }
+
+    function drawSkeletonFrame() {
+      const cv = document.getElementById("cv-skeleton");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      animTick += 0.06;
+
+      const actIdx = parseInt(document.getElementById("sl-action").value, 10);
+      const theta = parseFloat(document.getElementById("sl-theta").value) * Math.PI / 180.0;
+
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 10);
+      ctx.lineTo(W / 2, H - 10);
+      ctx.stroke();
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText("2D ST-HKA (X, Y Only — Z Lost)", 20, 20);
+      ctx.fillText("4D-ST-HKA (X, Y, Z, t Pelvis-Centered)", W / 2 + 12, 20);
+
+      const strikeExt = Math.sin(animTick) * 0.55 + 0.45;
+      const speedOsc = Math.sin(animTick * 2.2) * 0.25;
+      const isKick = actIdx === 3 || actIdx === 4;
+      const isCapoeira = actIdx === 5;
+      const joints3D = [
+        // G1 Torso/Head
+        { g: 1, x: isCapoeira ? Math.sin(animTick) * 0.15 : 0, y: -0.65, z: 0 },
+        { g: 1, x: 0, y: -0.4, z: 0 },
+        { g: 1, x: 0, y: 0, z: 0 },
+        // G2 Left Arm
+        { g: 2, x: -0.22, y: -0.38, z: 0 },
+        { g: 2, x: -0.32, y: actIdx === 1 ? -0.52 + speedOsc : -0.2, z: actIdx === 0 ? strikeExt * 0.45 : 0.15 },
+        { g: 2, x: -0.25, y: actIdx === 1 ? -0.68 + speedOsc : (actIdx === 2 ? -0.3 + Math.sin(animTick * 0.5) * 0.18 : -0.35), z: actIdx === 0 ? strikeExt * 0.95 : (actIdx === 2 ? 0.45 : 0.2) },
+        // G3 Right Arm
+        { g: 3, x: 0.22, y: -0.38, z: 0 },
+        { g: 3, x: 0.32, y: actIdx === 1 ? -0.52 - speedOsc : -0.2, z: 0.15 },
+        { g: 3, x: 0.38, y: actIdx === 1 ? -0.68 - speedOsc : -0.3, z: actIdx === 2 ? Math.cos(animTick * 0.5) * 0.4 : 0.2 },
+        // G4 Left Leg
+        { g: 4, x: -0.15, y: 0, z: 0 },
+        { g: 4, x: actIdx === 4 ? -0.45 * strikeExt - 0.15 : -0.18, y: isKick ? 0.12 - strikeExt * 0.38 : 0.38, z: actIdx === 3 ? strikeExt * 0.55 : (isCapoeira ? strikeExt * 0.4 : 0) },
+        { g: 4, x: actIdx === 4 ? -0.82 * strikeExt - 0.18 : -0.18, y: actIdx === 3 ? -0.35 * strikeExt : (actIdx === 4 ? -0.05 * strikeExt : 0.75), z: actIdx === 3 ? strikeExt * 0.95 : (isCapoeira ? strikeExt * 0.75 : 0) },
+        // G5 Right Leg
+        { g: 5, x: 0.15, y: 0, z: 0 },
+        { g: 5, x: 0.18, y: 0.38, z: 0 },
+        { g: 5, x: 0.18, y: 0.75, z: 0 }
+      ];
+      const edges = [
+        [0,1],[1,2],[1,3],[3,4],[4,5],[1,6],[6,7],[7,8],[2,9],[9,10],[10,11],[2,12],[12,13],[13,14]
+      ];
+      const colors = { 1: "#1e293b", 2: "#2563eb", 3: "#dc2626", 4: "#16a34a", 5: "#9333ea" };
+
+      [0, 1].forEach(mode => {
+        const cx = mode === 0 ? W * 0.25 : W * 0.75;
+        const cy = H * 0.54;
+        const scale = 88;
+        const yaw = mode === 0 ? theta : 1.05;
+
+        const proj = joints3D.map(j => {
+          const px = j.x * Math.cos(yaw) + j.z * Math.sin(yaw);
+          const py = j.y;
+          return { x: cx + px * scale, y: cy + py * scale, g: j.g };
+        });
+
+        edges.forEach(([u, v]) => {
+          ctx.beginPath();
+          ctx.strokeStyle = colors[proj[v].g];
+          ctx.lineWidth = 3.2;
+          ctx.moveTo(proj[u].x, proj[u].y);
+          ctx.lineTo(proj[v].x, proj[v].y);
+          ctx.stroke();
+        });
+        proj.forEach(p => {
+          ctx.fillStyle = colors[p.g];
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+      requestAnimationFrame(drawSkeletonFrame);
+    }
+
+    function filterPapers(clusterCode, btn) {
+      currentCluster = clusterCode;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderPaperTable();
+    }
+
+    function capBadge(val) {
+      if (val === 2) return '<span class="cap-pill cap-2">FULL</span>';
+      if (val === 1) return '<span class="cap-pill cap-1">PART</span>';
+      return '<span class="cap-pill cap-0">NONE</span>';
+    }
+
+    function renderPaperTable() {
+      const q = (document.getElementById("ref-search").value || "").toLowerCase();
+      const tbody = document.getElementById("papers-tbody");
+      const rows = PAPERS.filter(p => {
+        if (currentCluster === "CORE" && ![42, 43, 44, 45].includes(p.num)) return false;
+        if (currentCluster !== "ALL" && currentCluster !== "CORE") {
+          if (currentCluster === "C5" && !(p.cluster.startsWith("C5") || p.cluster.startsWith("B1"))) return false;
+          else if (currentCluster !== "C5" && !p.cluster.startsWith(currentCluster)) return false;
+        }
+        if (!q) return true;
+        return (p.authors + " " + p.title + " " + p.venue + " " + p.doi + " " + p.cluster).toLowerCase().includes(q);
+      });
+
+      tbody.innerHTML = rows.map(p => {
+        const rowCls = p.num === 45 ? "highlight" : ([42,43,44].includes(p.num) ? "baseline-row" : "");
+        const doiHtml = p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" style="color:var(--primary);font-weight:700;">${p.doi}</a>` : (p.num === 45 ? '<span style="color:var(--success);font-weight:700;">PROPOSED (N=759 CV)</span>' : '<span style="color:var(--danger);font-weight:700;">UNVERIFIED</span>');
+        return `<tr class="${rowCls}">
+          <td><strong>${p.id}</strong></td>
+          <td><strong>${p.authors}</strong> (${p.year})<br/><span style="color:var(--muted);font-size:0.74rem;">${p.venue}</span></td>
+          <td>${p.title}<br/>DOI: ${doiHtml}</td>
+          <td><strong>${p.cluster}</strong></td>
+          <td>${capBadge(p.caps[0])}</td>
+          <td>${capBadge(p.caps[1])}</td>
+          <td>${capBadge(p.caps[2])}</td>
+          <td>${capBadge(p.caps[3])}</td>
+          <td>${capBadge(p.caps[4])}</td>
+          <td>${capBadge(p.caps[5])}</td>
+          <td>${capBadge(p.caps[6])}</td>
+          <td style="font-size:0.75rem;">${p.note}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    ["sl-action", "sl-theta", "sl-occ", "sl-conf", "sl-ablation"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateStudio);
+    });
+    updateStudio();
+    renderPaperTable();
+    requestAnimationFrame(drawSkeletonFrame);
+  </script>
+</body>
+</html>
